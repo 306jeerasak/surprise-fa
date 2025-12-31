@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ถึงฟ้า 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Prompt', sans-serif;
+        background: #fafafa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        overflow: hidden;
+    }
+
+    /* หน้าเปิดจดหมาย */
+    .cover {
+        text-align: center;
+        animation: fadeIn 1.5s ease;
+    }
+
+    .envelope {
+        font-size: 80px;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+    }
+
+    .open-text {
+        margin-top: 12px;
+        font-size: 16px;
+        color: #555;
+    }
+
+    /* การ์ดเนื้อหา */
+    .card {
+        display: none;
+        background: white;
+        max-width: 360px;
+        width: 90%;
+        padding: 24px;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        text-align: center;
+        animation: fadeIn 1.2s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    img {
+        width: 85%;
+        max-height: 220px;
+        border-radius: 14px;
+        margin: 0 auto 16px;
+        display: block;
+        object-fit: cover;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin: 8px 0;
+    }
+
+    .time {
+        font-size: 15px;
+        color: #777;
+        margin-top: 6px;
+    }
+
+    .counter {
+        font-size: 20px;
+        font-weight: bold;
+        color: #e91e63;
+        margin: 8px 0;
+    }
+
+    p {
+        font-size: 15px;
+        line-height: 1.9;
+        margin-top: 16px;
+        color: #444;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 22px;
+        border-radius: 30px;
+        border: none;
+        background: #e91e63;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    /* หัวใจลอย */
+    .heart {
+        position: absolute;
+        color: #e91e63;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 0.7;
+        }
+        to {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- หน้าเปิดจดหมาย -->
+<div class="cover" id="cover">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <div class="open-text">กดเพื่อเปิดจดหมาย</div>
+</div>
+
+<!-- หน้าเนื้อหา -->
+<div class="card" id="card">
+    <img src="couple.jpg" alt="รูปของเรา">
+
+    <h1>ถึงฟ้า 🤍</h1>
+
+    <div class="time">เราคบกันมาแล้ว</div>
+    <div class="counter" id="timeTogether">0 วัน</div>
+
+    <p>
+        ตั้งแต่วันที่ฟ้าเข้ามาในชีวิต  
+        ทุกวันของเค้าก็ไม่เหมือนเดิมอีกเลย  
+        วันธรรมดาที่เคยเฉยๆ  
+        กลายเป็นวันที่มีรอยยิ้มมากขึ้น
+        <br><br>
+
+        ขอบคุณที่อยู่ข้างๆ กัน  
+        ไม่ว่าจะวันดีหรือวันที่เค้าอ่อนไหว  
+        แค่มีฟ้าอยู่ตรงนี้  
+        เค้าก็รู้สึกอุ่นใจเสมอ
+        <br><br>
+
+        ถึงเค้าจะขี้น้อยใจ ขี้งอนเก่ง  
+        เค้าขอโทษนะ  
+        แต่ขอให้รู้ไว้อย่างนึง  
+        ว่าความรักของเค้าที่มีให้ฟ้า… จริงใจเสมอ
+        <br><br>
+
+        สุขสันต์วันปีใหม่นะคับฟ้า  
+        อยู่จับมือกันแบบนี้ไปนานๆ เลยนะ 🤍
+    </p>
+
+    <button onclick="openMusic()">💖 กดเพื่อเปิดเพลงของเรา</button>
+</div>
+
+<script>
+    function openLetter() {
+        document.getElementById("cover").style.display = "none";
+        document.getElementById("card").style.display = "block";
+        startHearts();
+    }
+
+    // วันที่เริ่มคบ (20/12/2025)
+    const startDate = new Date(2025, 11, 20, 0, 0, 0);
+
+    function updateTime() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("timeTogether").textContent =
+            `${days} วัน ${hours} ชม. ${minutes} นาที ${seconds} วิ`;
+    }
+
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    function openMusic() {
+        window.open(
+            "https://www.youtube.com/watch?v=o0U6OLenJyw&list=RDo0U6OLenJyw&start_radio=1",
+            "_blank"
+        );
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        heart.style.fontSize = (14 + Math.random() * 12) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    function startHearts() {
+        setInterval(createHeart, 700);
+    }
+</script>
+
+</body>
+</html>
